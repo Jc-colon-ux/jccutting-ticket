@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="stylesheet" href="style.css">
+
+<title>Cutting Ticket</title>
+
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <div class="botones">
+        <button onclick="Ordenes()">Ordenes</button>
+        <button onclick="Combinar()">Combinar</button>
+        <button onclick="generar()">Generar Ticket</button>
+        <button onclick="imprimir()">Imprimir</button>
+    </div>
+
+</div>
+
+<div class="input-area">
+    <input type="text" id="inputVoucher" placeholder="Ingrese voucher">
+</div>
+
+<div class="ticket" id="ticket">
+    <h2>🎟 Ticket</h2>
+    <p><strong>Voucher:</strong> <span id="voucher">---</span></p>
+    <p><strong>Total:</strong> $<span id="total">0.00</span></p>
+</div>
+
+<div class="Lista" id="Lista">
+    <h2>📋 Lista de Órdenes</h2>
+
+    <ul id="listaOrdenes">
+        <li>Orden pendiente...</li>
+    </ul>
+</div>
+
+<script>
+function generar(){
+    const voucher = document.getElementById("inputVoucher").value;
+    document.getElementById("voucher").innerText = voucher || "---";
+    document.getElementById("total").innerText = (Math.random()*100).toFixed(2);
+}
+
+function imprimir(){
+    window.print();
+}
+
+function Ordenes(){
+    alert("Función Ordenes en proceso");
+}
+
+function Combinar(){
+    alert("Función Combinar en proceso");
+}
+</script>
+
+</body>
+</html>
